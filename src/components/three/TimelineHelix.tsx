@@ -14,7 +14,7 @@ export function TimelineHelix({ scrollRef }: TimelineHelixProps) {
     const ptsB: THREE.Vector3[] = [];
     const rungs: number[] = [];
     const beaconList: { pos: [number, number, number]; color: string }[] = [];
-    const palette = ['#38bdf8', '#818cf8', '#f59e0b', '#22d3ee', '#a78bfa', '#34d399'];
+    const palette = ['#ff3b1d', '#ffffff', '#ff5a1f', '#a1a1aa', '#ff3b1d', '#e4e4e7'];
 
     const steps = 80;
     for (let i = 0; i <= steps; i++) {
@@ -40,8 +40,8 @@ export function TimelineHelix({ scrollRef }: TimelineHelixProps) {
 
     const gA = new THREE.BufferGeometry().setFromPoints(ptsA);
     const gB = new THREE.BufferGeometry().setFromPoints(ptsB);
-    const mA = new THREE.LineBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.34, depthWrite: false });
-    const mB = new THREE.LineBasicMaterial({ color: '#818cf8', transparent: true, opacity: 0.28, depthWrite: false });
+    const mA = new THREE.LineBasicMaterial({ color: '#ff3b1d', transparent: true, opacity: 0.34, depthWrite: false });
+    const mB = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.2, depthWrite: false });
     const rG = new THREE.BufferGeometry();
     rG.setAttribute('position', new THREE.Float32BufferAttribute(rungs, 3));
 

@@ -299,7 +299,7 @@ export function BreakItSection() {
                 vx: (Math.random() - 0.5) * 4.5,
                 vy: (Math.random() - 0.5) * 4.5,
                 life: 1,
-                color: s % 2 === 0 ? '#fb923c' : b.row === 0 ? '#f8fafc' : '#38bdf8',
+                color: s % 2 === 0 ? '#ff3b1d' : b.row === 0 ? '#ffffff' : '#ff6b35',
               });
             }
             break;
@@ -318,11 +318,11 @@ export function BreakItSection() {
       // Draw pixel bricks
       g.bricks.forEach((b) => {
         if (!b.alive) return;
-        ctx.fillStyle = b.row === 0 ? '#f8fafc' : '#e0f2fe';
-        ctx.shadowColor = b.row === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(56,189,248,0.35)';
-        ctx.shadowBlur = 6;
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(255,255,255,0.25)';
+        ctx.shadowBlur = 5;
         ctx.beginPath();
-        ctx.roundRect(b.x, b.y, b.w, b.h, 2);
+        ctx.roundRect(b.x, b.y, b.w, b.h, 1.5);
         ctx.fill();
       });
       ctx.shadowBlur = 0;
@@ -346,16 +346,16 @@ export function BreakItSection() {
       // Draw ball trail
       g.trail.forEach((pt, idx) => {
         const a = (idx / g.trail.length) * 0.45;
-        ctx.fillStyle = `rgba(249, 115, 22, ${a})`;
+        ctx.fillStyle = `rgba(255, 59, 29, ${a})`;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, g.ballR * (0.35 + (idx / g.trail.length) * 0.65), 0, Math.PI * 2);
         ctx.fill();
       });
 
       // Draw ball
-      ctx.shadowColor = '#f97316';
+      ctx.shadowColor = '#ff3b1d';
       ctx.shadowBlur = 16;
-      ctx.fillStyle = '#fb923c';
+      ctx.fillStyle = '#ff3b1d';
       ctx.beginPath();
       ctx.arc(g.ballX, g.ballY, g.ballR, 0, Math.PI * 2);
       ctx.fill();
@@ -363,18 +363,9 @@ export function BreakItSection() {
 
       // Draw paddle
       const pTop = g.h - 32;
-      ctx.shadowColor = '#f97316';
+      ctx.shadowColor = '#ff3b1d';
       ctx.shadowBlur = 18;
-      const pGrad = ctx.createLinearGradient(
-        g.paddleX - g.paddleW / 2,
-        0,
-        g.paddleX + g.paddleW / 2,
-        0
-      );
-      pGrad.addColorStop(0, '#f97316');
-      pGrad.addColorStop(0.5, '#fbbf24');
-      pGrad.addColorStop(1, '#f97316');
-      ctx.fillStyle = pGrad;
+      ctx.fillStyle = '#ff3b1d';
       ctx.beginPath();
       ctx.roundRect(g.paddleX - g.paddleW / 2, pTop, g.paddleW, g.paddleH, 999);
       ctx.fill();
@@ -422,15 +413,15 @@ export function BreakItSection() {
           transition={{ duration: 0.7 }}
           className="text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-500/35 bg-orange-500/10 px-3.5 py-1 font-mono-tech text-[10px] uppercase tracking-[0.24em] text-orange-300">
-            Interactive Playground
+          <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#ff3b1d]">
+            05 / Interactive Playground
           </span>
-          <h2 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-5xl">
-            Break it <span className="text-orange-400">if you can</span>
+          <h2 className="mt-4 font-display text-4xl font-bold uppercase tracking-[-0.03em] text-white sm:text-6xl">
+            Break it <span className="text-[#ff3b1d]">if you can</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-400">
             Move your cursor, drag on touch, or use arrow keys to smash every pixel out of{' '}
-            <span className="font-mono-tech text-slate-200">CODE THAT SHIPS</span>.
+            <span className="font-mono-tech text-white">CODE THAT SHIPS</span>.
           </p>
         </motion.div>
 
@@ -439,11 +430,11 @@ export function BreakItSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.16 }}
           transition={{ duration: 0.65, delay: 0.08 }}
-          className="glass-panel-strong relative mt-10 overflow-hidden rounded-[2rem] border border-orange-500/20 p-3 sm:p-4"
+          className="relative mt-10 overflow-hidden rounded-3xl border border-white/15 bg-black p-3 sm:p-4"
         >
           <div
             ref={containerRef}
-            className="relative w-full overflow-hidden rounded-[1.4rem] border border-white/[0.08] bg-[#03050a]"
+            className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-black"
           >
             <canvas
               ref={canvasRef}
@@ -464,7 +455,7 @@ export function BreakItSection() {
               <button
                 type="button"
                 onClick={handleToggleStart}
-                className="group absolute bottom-16 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-orange-400/50 bg-[#04060b]/85 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-orange-200 backdrop-blur-md transition hover:bg-orange-500 hover:text-slate-950"
+                className="group absolute bottom-16 left-1/2 flex -translate-x-1/2 items-center gap-2 bg-[#ff3b1d] px-6 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-white"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 <span>Click to play</span>
@@ -472,18 +463,18 @@ export function BreakItSection() {
             )}
 
             {won && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#04060b]/80 backdrop-blur-sm">
-                <Trophy className="h-10 w-10 text-amber-400" />
-                <h3 className="mt-3 font-display text-2xl font-bold text-white">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/85 backdrop-blur-sm">
+                <Trophy className="h-10 w-10 text-[#ff3b1d]" />
+                <h3 className="mt-3 font-display text-2xl font-bold uppercase text-white">
                   You broke the code!
                 </h3>
-                <p className="mt-1 text-sm text-slate-300">
+                <p className="mt-1 text-sm text-zinc-300">
                   100% shattered — {totalBricks} pixels cleared.
                 </p>
                 <button
                   type="button"
                   onClick={() => resetGame(true)}
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-slate-950 transition hover:bg-orange-400"
+                  className="mt-5 inline-flex items-center gap-2 bg-[#ff3b1d] px-6 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-black transition hover:bg-white"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Play again
@@ -498,14 +489,14 @@ export function BreakItSection() {
               <span>
                 Shattered: <strong className="text-white">{score}</strong> / {totalBricks}
               </span>
-              <span className="text-orange-400">{pct}%</span>
+              <span className="text-[#ff3b1d]">{pct}%</span>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => resetGame(false)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 font-mono-tech text-[10px] uppercase tracking-wider text-slate-300 transition hover:border-white/25 hover:text-white"
+                className="inline-flex items-center gap-1.5 border border-white/15 px-4 py-1.5 font-mono-tech text-[10px] uppercase tracking-wider text-zinc-300 transition hover:border-white hover:text-white"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset
@@ -513,7 +504,7 @@ export function BreakItSection() {
               <button
                 type="button"
                 onClick={handleToggleStart}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-4 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-slate-950 transition hover:shadow-[0_8px_24px_-6px_rgba(249,115,22,0.7)]"
+                className="inline-flex items-center gap-1.5 bg-[#ff3b1d] px-4 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-black transition hover:bg-white"
               >
                 {started ? 'Pause' : 'Launch'}
               </button>

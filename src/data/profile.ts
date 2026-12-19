@@ -297,7 +297,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
     id: 'ai',
     label: 'AI, ML & Deep-Ensemble Research',
     shortLabel: 'AI & ML',
-    accent: '#f59e0b',
+    accent: '#ff3b1d',
     description:
       'Published deep-ensemble modeling, gradient boosting, fuzzy entity resolution, and multi-agent LLM orchestration.',
     clusterCenter: [-2.8, 1.35, -0.4],
@@ -317,7 +317,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
     id: 'frontend',
     label: 'Frontend, Mobile & 3D Web',
     shortLabel: 'Frontend & 3D',
-    accent: '#38bdf8',
+    accent: '#f4f4f5',
     description:
       'Clean, motion-choreographed web and mobile products built with React, Next.js, TypeScript, Expo, and Three.js.',
     clusterCenter: [2.7, 1.2, -0.2],
@@ -337,7 +337,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
     id: 'backend',
     label: 'Backend, APIs & Data Stores',
     shortLabel: 'Backend & Data',
-    accent: '#818cf8',
+    accent: '#ff6b35',
     description:
       'Reliable API architectures, relational + geospatial databases, caching layers, auth guards, and serverless backends.',
     clusterCenter: [-2.4, -1.4, -0.8],
@@ -357,7 +357,7 @@ export const SKILL_DOMAINS: SkillDomain[] = [
     id: 'core',
     label: 'Core CS, Cloud & DevOps',
     shortLabel: 'Cloud & CS',
-    accent: '#34d399',
+    accent: '#a1a1aa',
     description:
       'Foundations in C, Java, and networking paired with CI/CD pipelines, containerization, and multi-cloud deployment.',
     clusterCenter: [2.5, -1.25, -0.7],
@@ -712,10 +712,10 @@ export const HIGHLIGHTS: HighlightItem[] = [
 
 export const NAV_ITEMS = [
   { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
+  { id: 'about', label: 'Intro' },
   { id: 'experience', label: 'Journey' },
-  { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'credentials', label: 'Research' },
+  { id: 'playground', label: 'Play' },
   { id: 'contact', label: 'Contact' },
 ];

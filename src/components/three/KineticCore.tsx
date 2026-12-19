@@ -108,10 +108,10 @@ const HALO_FRAG = /* glsl */ `
 `;
 
 const DOMAIN_COLORS: Record<SkillDomainId, string> = {
-  ai: '#f59e0b',
-  frontend: '#38bdf8',
-  backend: '#818cf8',
-  core: '#34d399',
+  ai: '#ff3b1d',
+  frontend: '#ffffff',
+  backend: '#ff6b35',
+  core: '#a1a1aa',
 };
 
 function lerp(a: number, b: number, t: number) {
@@ -134,35 +134,35 @@ export function KineticCore({
   const satGroupRef = useRef<THREE.Group>(null);
 
   const smoothScroll = useRef(0);
-  const targetColorA = useMemo(() => new THREE.Color('#38bdf8'), []);
-  const currentColorA = useMemo(() => new THREE.Color('#38bdf8'), []);
+  const targetColorA = useMemo(() => new THREE.Color('#ff3b1d'), []);
+  const currentColorA = useMemo(() => new THREE.Color('#ff3b1d'), []);
 
   const coreUniforms = useMemo(
     () => ({
       uTime: { value: 0 },
       uPulse: { value: 0 },
-      uColorA: { value: new THREE.Color('#38bdf8') },
-      uColorB: { value: new THREE.Color('#818cf8') },
-      uColorC: { value: new THREE.Color('#f59e0b') },
+      uColorA: { value: new THREE.Color('#ff3b1d') },
+      uColorB: { value: new THREE.Color('#e4e4e7') },
+      uColorC: { value: new THREE.Color('#ff6b35') },
     }),
     []
   );
 
   const haloUniforms = useMemo(
     () => ({
-      uColor: { value: new THREE.Color('#38bdf8') },
-      uIntensity: { value: 0.58 },
+      uColor: { value: new THREE.Color('#ff3b1d') },
+      uIntensity: { value: 0.44 },
     }),
     []
   );
 
   const satellites = useMemo(() => {
     const items: { radius: number; speed: number; offset: number; yAmp: number; size: number; color: string }[] = [
-      { radius: 2.35, speed: 0.55, offset: 0, yAmp: 0.55, size: 0.065, color: '#38bdf8' },
-      { radius: 2.65, speed: -0.42, offset: 2.1, yAmp: 0.85, size: 0.055, color: '#818cf8' },
-      { radius: 2.95, speed: 0.34, offset: 4.2, yAmp: 0.45, size: 0.072, color: '#f59e0b' },
-      { radius: 2.15, speed: 0.72, offset: 1.1, yAmp: 0.95, size: 0.042, color: '#34d399' },
-      { radius: 3.1, speed: -0.28, offset: 5.4, yAmp: 0.65, size: 0.048, color: '#7dd3fc' },
+      { radius: 2.35, speed: 0.55, offset: 0, yAmp: 0.55, size: 0.06, color: '#ff3b1d' },
+      { radius: 2.65, speed: -0.42, offset: 2.1, yAmp: 0.85, size: 0.05, color: '#f4f4f5' },
+      { radius: 2.95, speed: 0.34, offset: 4.2, yAmp: 0.45, size: 0.068, color: '#ff6b35' },
+      { radius: 2.15, speed: 0.72, offset: 1.1, yAmp: 0.95, size: 0.04, color: '#a1a1aa' },
+      { radius: 3.1, speed: -0.28, offset: 5.4, yAmp: 0.65, size: 0.046, color: '#ffffff' },
     ];
     return items;
   }, []);
@@ -182,7 +182,7 @@ export function KineticCore({
     coreUniforms.uTime.value = t;
     coreUniforms.uPulse.value = activeDomain ? 1.0 : Math.sin(t * 0.8) * 0.25;
 
-    targetColorA.set(activeDomain ? DOMAIN_COLORS[activeDomain] : '#38bdf8');
+    targetColorA.set(activeDomain ? DOMAIN_COLORS[activeDomain] : '#ff3b1d');
     currentColorA.lerp(targetColorA, 1 - Math.exp(-dt * 4));
     coreUniforms.uColorA.value.copy(currentColorA);
     haloUniforms.uColor.value.copy(currentColorA);
@@ -204,34 +204,34 @@ export function KineticCore({
         ty = 0;
         tz = 0;
         ts = 1.12;
-      } else if (s < 0.2) {
-        // Hero -> About (frame right portrait with orbiting gyroscope rings)
-        const k = s / 0.2;
-        tx = lerp(2.55, -2.75, k);
-        ty = lerp(0.18, 0.1, k);
-        tz = lerp(-1.35, -1.35, k);
-        ts = lerp(1.04, 0.82, k);
-      } else if (s < 0.42) {
-        // About -> Journey
-        const k = (s - 0.2) / 0.22;
-        tx = lerp(-2.75, 3.0, k);
-        ty = lerp(0.1, 0.25, k);
-        tz = lerp(-1.35, -2.6, k);
-        ts = lerp(0.82, 0.64, k);
+      } else if (s < 0.16) {
+        // Hero -> centered softly behind Karthik's monumental portrait
+        const k = s / 0.16;
+        tx = lerp(0.0, -2.6, k);
+        ty = lerp(0.35, 0.15, k);
+        tz = lerp(-3.4, -2.4, k);
+        ts = lerp(1.18, 0.72, k);
+      } else if (s < 0.38) {
+        // About -> Journey (recede gently behind crisp ledger rows)
+        const k = (s - 0.16) / 0.22;
+        tx = lerp(-2.6, 3.2, k);
+        ty = lerp(0.15, 0.25, k);
+        tz = lerp(-2.4, -4.4, k);
+        ts = lerp(0.72, 0.52, k);
       } else if (s < 0.62) {
         // Journey -> Skills Constellation
-        const k = (s - 0.42) / 0.2;
-        tx = lerp(3.0, 0.0, k);
+        const k = (s - 0.38) / 0.24;
+        tx = lerp(3.2, 0.0, k);
         ty = lerp(0.25, 0.05, k);
-        tz = lerp(-2.6, -2.2, k);
-        ts = lerp(0.64, 0.54, k);
+        tz = lerp(-4.4, -4.8, k);
+        ts = lerp(0.52, 0.44, k);
       } else if (s < 0.84) {
         // Skills -> Projects (recede subtly into gallery depth for crisp card readability)
         const k = (s - 0.62) / 0.22;
         tx = lerp(0.0, 2.35, k);
         ty = lerp(0.05, 1.4, k);
-        tz = lerp(-2.2, -5.2, k);
-        ts = lerp(0.54, 0.42, k);
+        tz = lerp(-4.8, -5.6, k);
+        ts = lerp(0.44, 0.38, k);
       } else {
         // Projects -> Contact finale (calm centered halo framing CTA)
         const k = (s - 0.84) / 0.16;
@@ -329,43 +329,43 @@ export function KineticCore({
         <mesh ref={cageRef} scale={1.36}>
           <icosahedronGeometry args={[1.0, 2]} />
           <meshBasicMaterial
-            color={activeDomain ? DOMAIN_COLORS[activeDomain] : '#7dd3fc'}
+            color={activeDomain ? DOMAIN_COLORS[activeDomain] : '#ffffff'}
             wireframe
             transparent
-            opacity={0.14}
+            opacity={0.09}
             depthWrite={false}
           />
         </mesh>
 
-        {/* Gyroscope Ring 1 — Brushed titanium with cyan filament */}
+        {/* Gyroscope Ring 1 — Brushed steel with vermilion filament */}
         <group ref={ring1Ref}>
           <mesh>
-            <torusGeometry args={[1.88, 0.022, ringRadialSegs, ringTubularSegs]} />
-            <meshStandardMaterial color="#cbd5e1" metalness={0.94} roughness={0.18} />
+            <torusGeometry args={[1.88, 0.018, ringRadialSegs, ringTubularSegs]} />
+            <meshStandardMaterial color="#d4d4d8" metalness={0.95} roughness={0.18} />
           </mesh>
           <mesh>
             <torusGeometry args={[1.84, 0.006, 8, ringTubularSegs]} />
-            <meshBasicMaterial color="#38bdf8" transparent opacity={0.85} />
+            <meshBasicMaterial color="#ff3b1d" transparent opacity={0.9} />
           </mesh>
         </group>
 
-        {/* Gyroscope Ring 2 — Obsidian alloy with indigo glow */}
+        {/* Gyroscope Ring 2 — Smoked alloy with silver glow */}
         <group ref={ring2Ref}>
           <mesh>
-            <torusGeometry args={[2.22, 0.018, ringRadialSegs, ringTubularSegs]} />
-            <meshStandardMaterial color="#94a3b8" metalness={0.9} roughness={0.22} />
+            <torusGeometry args={[2.22, 0.015, ringRadialSegs, ringTubularSegs]} />
+            <meshStandardMaterial color="#71717a" metalness={0.92} roughness={0.22} />
           </mesh>
           <mesh>
-            <torusGeometry args={[2.28, 0.005, 8, ringTubularSegs]} />
-            <meshBasicMaterial color="#818cf8" transparent opacity={0.75} />
+            <torusGeometry args={[2.28, 0.004, 8, ringTubularSegs]} />
+            <meshBasicMaterial color="#ffffff" transparent opacity={0.45} />
           </mesh>
         </group>
 
-        {/* Gyroscope Ring 3 — Champagne gold orbital horizon */}
+        {/* Gyroscope Ring 3 — Vermilion orbital horizon */}
         <group ref={ring3Ref}>
           <mesh>
-            <torusGeometry args={[2.68, 0.011, 12, ringTubularSegs]} />
-            <meshStandardMaterial color="#fbbf24" metalness={0.88} roughness={0.25} emissive="#b45309" emissiveIntensity={0.45} />
+            <torusGeometry args={[2.68, 0.009, 12, ringTubularSegs]} />
+            <meshStandardMaterial color="#ff5a1f" metalness={0.82} roughness={0.25} emissive="#ff3b1d" emissiveIntensity={0.65} />
           </mesh>
         </group>
 

@@ -69,11 +69,11 @@ export function ConstellationField({
     const phases = new Float32Array(starCount);
 
     const palette = [
-      new THREE.Color('#38bdf8'),
-      new THREE.Color('#818cf8'),
-      new THREE.Color('#e2e8f0'),
-      new THREE.Color('#f59e0b'),
-      new THREE.Color('#34d399'),
+      new THREE.Color('#ffffff'),
+      new THREE.Color('#a1a1aa'),
+      new THREE.Color('#ff3b1d'),
+      new THREE.Color('#ff6b35'),
+      new THREE.Color('#e4e4e7'),
     ];
 
     for (let i = 0; i < starCount; i++) {
@@ -176,10 +176,10 @@ export function ConstellationField({
       starGroupRef.current.rotation.x = Math.sin(t * 0.05) * 0.04;
     }
 
-    // Smoothly reveal the 3D skill constellation strongest around the Skills chapter (0.42–0.72)
+    // Smoothly reveal the 3D skill constellation strictly around the Skills chapter
     if (clustersRef.current) {
-      const dist = Math.abs(s - 0.54);
-      const visibility = THREE.MathUtils.clamp(1 - dist / 0.24, 0, 1);
+      const dist = Math.abs(s - 0.36);
+      const visibility = THREE.MathUtils.clamp(1 - dist / 0.14, 0, 1);
       const targetScale = 0.78 + visibility * 0.28;
       clustersRef.current.scale.setScalar(
         THREE.MathUtils.lerp(clustersRef.current.scale.x, targetScale, 1 - Math.exp(-dt * 4))

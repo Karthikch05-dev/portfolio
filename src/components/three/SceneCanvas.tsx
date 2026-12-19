@@ -113,41 +113,41 @@ export function SceneCanvas({
             toneMappingExposure: 1.12,
           }}
         >
-          <color attach="background" args={['#04060b']} />
-          <fog attach="fog" args={['#04060b', 11, 30]} />
+          <color attach="background" args={['#000000']} />
+          <fog attach="fog" args={['#000000', 11, 30]} />
 
-          {/* Studio lighting rig */}
-          <ambientLight intensity={0.28} />
-          <directionalLight position={[6, 7, 5]} intensity={1.8} color="#e0f2fe" />
-          <pointLight position={[-6, -4, 3]} intensity={1.4} color="#818cf8" distance={22} />
-          <pointLight position={[5, -2, -2]} intensity={0.9} color="#38bdf8" distance={18} />
-          <pointLight position={[0, 4, -5]} intensity={0.8} color="#f59e0b" distance={18} />
+          {/* Dramatic monochrome + vermilion rim studio rig */}
+          <ambientLight intensity={0.22} />
+          <directionalLight position={[6, 7, 5]} intensity={1.7} color="#f4f4f5" />
+          <pointLight position={[-6, -3, 3]} intensity={1.25} color="#ff3b1d" distance={22} />
+          <pointLight position={[5, -2, -2]} intensity={0.85} color="#e4e4e7" distance={18} />
+          <pointLight position={[0, 4, -5]} intensity={0.95} color="#ff5a1f" distance={18} />
 
           {/* Zero-network procedural studio reflections */}
           <Environment resolution={128} frames={1}>
             <Lightformer
               form="ring"
-              intensity={2.2}
+              intensity={2.1}
               position={[0, 8, 2]}
               rotation={[Math.PI / 2, 0, 0]}
               scale={14}
-              color="#7dd3fc"
+              color="#f4f4f5"
             />
             <Lightformer
               form="rect"
-              intensity={2.6}
+              intensity={2.4}
               position={[-9, 3, -3]}
               rotation={[0, Math.PI / 2, 0]}
               scale={[12, 4, 1]}
-              color="#a5b4fc"
+              color="#ff3b1d"
             />
             <Lightformer
               form="rect"
-              intensity={1.5}
+              intensity={1.3}
               position={[9, -2, 2]}
               rotation={[0, -Math.PI / 2, 0]}
               scale={[10, 3, 1]}
-              color="#fde68a"
+              color="#a1a1aa"
             />
           </Environment>
 

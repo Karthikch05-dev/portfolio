@@ -142,7 +142,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-[#04060b] text-[#f4f7fb]">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-black text-white">
       <Preloader />
 
       {/* Persistent full-viewport WebGL 3D world */}
@@ -169,14 +169,14 @@ export default function App() {
       {/* Interactive 3D explore overlay prompt */}
       {exploreMode && (
         <div className="pointer-events-none fixed bottom-8 left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-3">
-          <div className="glass-panel-strong pointer-events-auto flex items-center gap-3 rounded-full px-5 py-2.5 text-xs text-slate-200">
-            <span className="font-mono-tech uppercase tracking-wider text-sky-300">
+          <div className="pointer-events-auto flex items-center gap-4 border border-white/15 bg-black/90 px-5 py-2.5 text-xs text-zinc-200 backdrop-blur-md">
+            <span className="font-mono-tech uppercase tracking-wider text-[#ff3b1d]">
               Drag to orbit · Scroll to zoom
             </span>
             <button
               type="button"
               onClick={() => setExploreMode(false)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/20 px-3 py-1 font-medium text-sky-100 transition hover:bg-sky-400/35"
+              className="inline-flex items-center gap-1.5 bg-[#ff3b1d] px-3 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-black transition hover:bg-white"
             >
               <Eye className="h-3.5 w-3.5" />
               Back to site
