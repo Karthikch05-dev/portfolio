@@ -10,6 +10,8 @@ import { SkillsSection } from './components/ui/SkillsSection';
 import { CredentialsSection } from './components/ui/CredentialsSection';
 import { ContactSection } from './components/ui/ContactSection';
 import { ProjectModal } from './components/ui/ProjectModal';
+import { CommandPalette } from './components/ui/CommandPalette';
+import { TerminalMode } from './components/ui/TerminalMode';
 import { Toast } from './components/ui/Toast';
 import { NAV_ITEMS } from './data/profile';
 import type { ProjectItem, SceneQuality, SkillDomainId } from './types';
@@ -24,6 +26,8 @@ export default function App() {
   const [activeDomain, setActiveDomain] = useState<SkillDomainId | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [exploreMode, setExploreMode] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
   const [quality, setQuality] = useState<SceneQuality>('high');
   const [toast, setToast] = useState<string | null>(null);
 
@@ -75,6 +79,18 @@ export default function App() {
     };
   }, []);
 
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   useEffect(() => {
     const onMouseMove = (e: MouseEvent) => {
       mouseRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -86,11 +102,12 @@ export default function App() {
 
   useEffect(() => {
     if (!lenisRef.current) return;
-    if (exploreMode) lenisRef.current.stop();
+    if (exploreMode || paletteOpen || terminalOpen) lenisRef.current.stop();
     else lenisRef.current.start();
-  }, [exploreMode]);
+  }, [exploreMode, paletteOpen, terminalOpen]);
 
   const navigateTo = useCallback((id: string) => {
+    setTerminalOpen(false);
     const el = document.getElementById(id);
     if (!el) return;
     if (lenisRef.current) lenisRef.current.scrollTo(el, { offset: -24, duration: 0.9 });
@@ -132,6 +149,8 @@ export default function App() {
         scrollProgress={scrollProgress}
         exploreMode={exploreMode}
         onToggleExplore={() => setExploreMode((prev) => !prev)}
+        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenTerminal={() => setTerminalOpen(true)}
         quality={quality}
         onToggleQuality={() => setQuality((q) => (q === 'high' ? 'eco' : 'high'))}
         onNavigate={navigateTo}
@@ -157,7 +176,11 @@ export default function App() {
           exploreMode ? 'pointer-events-none opacity-0' : 'opacity-100'
         }`}
       >
-        <Hero onNavigate={navigateTo} />
+        <Hero
+          onNavigate={navigateTo}
+          onOpenPalette={() => setPaletteOpen(true)}
+          onOpenTerminal={() => setTerminalOpen(true)}
+        />
         <AboutSection />
         <ExperienceSection />
         <ProjectsSection onSelectProject={setSelectedProject} />
@@ -165,6 +188,24 @@ export default function App() {
         <CredentialsSection />
         <ContactSection onCopy={handleCopy} onScrollTop={scrollToTop} />
       </main>
+
+      {terminalOpen && (
+        <TerminalMode
+          onExit={() => setTerminalOpen(false)}
+          onSelectProject={setSelectedProject}
+          onCopy={handleCopy}
+        />
+      )}
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onNavigate={navigateTo}
+        onSelectProject={setSelectedProject}
+        onToggleTerminal={() => setTerminalOpen((prev) => !prev)}
+        onToggleExplore={() => setExploreMode((prev) => !prev)}
+        onCopy={handleCopy}
+      />
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       <Toast message={toast} />
