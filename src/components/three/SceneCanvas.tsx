@@ -4,6 +4,7 @@ import { Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { KineticCore } from './KineticCore';
 import { ConstellationField } from './ConstellationField';
+import { SilkBackdrop } from './SilkBackdrop';
 import type { SceneQuality, SkillDomainId } from '../../types';
 
 interface SceneCanvasProps {
@@ -100,6 +101,9 @@ export function SceneCanvas({
         >
           <color attach="background" args={['#0a0a0b']} />
           <fog attach="fog" args={['#0a0a0b', 10, 26]} />
+
+          {/* Cinematic real-time monochrome studio silk motion loop */}
+          <SilkBackdrop scrollRef={scrollRef} mouseRef={mouseRef} />
 
           {/* Soft architectural studio lighting — pure monochrome */}
           <ambientLight intensity={0.4} />
