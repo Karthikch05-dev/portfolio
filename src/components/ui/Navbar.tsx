@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Box, Eye, Menu, X } from 'lucide-react';
+import { Box, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../../data/profile';
 import type { SceneQuality } from '../../types';
 
@@ -25,7 +24,7 @@ export function Navbar({
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -39,23 +38,21 @@ export function Navbar({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
           scrolled
-            ? 'border-b border-white/10 bg-black/85 backdrop-blur-md'
-            : 'bg-gradient-to-b from-black/80 to-transparent'
+            ? 'border-b border-white/[0.08] bg-[#0a0a0b]/85 backdrop-blur-md'
+            : 'bg-transparent'
         }`}
       >
-        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">
-          {/* Bold uppercase wordmark matching the Reel */}
+        <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-6 sm:px-8">
           <button
             type="button"
             onClick={() => handleNav('hero')}
-            className="font-display text-sm font-bold uppercase tracking-[0.18em] text-white transition hover:text-[#ff3b1d] sm:text-[15px]"
+            className="text-sm font-semibold tracking-tight text-zinc-100 transition hover:text-white"
           >
             {PROFILE.name}
           </button>
 
-          {/* Clean horizontal uppercase navigation */}
           <div className="flex items-center gap-6">
             <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
               {NAV_ITEMS.map((item) => {
@@ -65,18 +62,11 @@ export function Navbar({
                     key={item.id}
                     type="button"
                     onClick={() => handleNav(item.id)}
-                    className={`relative font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
-                      isActive ? 'text-[#ff3b1d]' : 'text-zinc-400 hover:text-white'
+                    className={`text-sm transition-colors ${
+                      isActive ? 'font-medium text-white' : 'text-zinc-400 hover:text-zinc-100'
                     }`}
                   >
                     {item.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId="navUnderline"
-                        transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-                        className="absolute -bottom-1.5 inset-x-0 h-[1.5px] bg-[#ff3b1d]"
-                      />
-                    )}
                   </button>
                 );
               })}
@@ -85,59 +75,51 @@ export function Navbar({
             <button
               type="button"
               onClick={onToggleExplore}
-              title="Toggle free 3D camera orbit"
-              className={`hidden items-center gap-1.5 border px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] transition sm:flex ${
+              title="Inspect background 3D model"
+              className={`hidden items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs transition sm:flex ${
                 exploreMode
-                  ? 'border-[#ff3b1d] bg-[#ff3b1d] text-black font-semibold'
-                  : 'border-white/15 bg-black/50 text-zinc-300 hover:border-[#ff3b1d] hover:text-white'
+                  ? 'border-zinc-200 bg-zinc-100 font-medium text-zinc-950'
+                  : 'border-white/10 text-zinc-400 hover:border-white/25 hover:text-white'
               }`}
             >
-              {exploreMode ? <Eye className="h-3 w-3" /> : <Box className="h-3 w-3 text-[#ff3b1d]" />}
-              <span>{exploreMode ? 'Exit 3D' : '3D'}</span>
+              <Box className="h-3.5 w-3.5" />
+              <span>{exploreMode ? 'Done' : '3D'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="flex h-9 w-9 items-center justify-center border border-white/15 bg-black/60 text-white md:hidden"
+              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-zinc-300 md:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
-        {/* Razor-thin vermilion scroll progress hairline */}
         <div
-          className="h-[1.5px] bg-[#ff3b1d] transition-[width] duration-150"
+          className="h-[1px] bg-zinc-500/70 transition-[width] duration-150"
           style={{ width: `${Math.min(100, Math.max(0, scrollProgress * 100))}%` }}
         />
       </header>
 
-      {/* Mobile drawer */}
       {mobileOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="fixed inset-x-0 top-16 z-40 border-b border-white/15 bg-black/95 px-6 py-5 backdrop-blur-xl md:hidden"
-        >
+        <div className="fixed inset-x-0 top-16 z-40 border-b border-white/[0.08] bg-[#0a0a0b]/95 px-6 py-4 backdrop-blur-md md:hidden">
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`py-3 text-left font-mono-tech text-xs uppercase tracking-[0.2em] transition ${
-                  activeSection === item.id
-                    ? 'text-[#ff3b1d]'
-                    : 'text-zinc-300 hover:text-white'
+                className={`py-2.5 text-left text-sm transition ${
+                  activeSection === item.id ? 'font-medium text-white' : 'text-zinc-400'
                 }`}
               >
                 {item.label}
               </button>
             ))}
           </div>
-        </motion.div>
+        </div>
       )}
     </>
   );

@@ -711,11 +711,10 @@ export const HIGHLIGHTS: HighlightItem[] = [
 ];
 
 export const NAV_ITEMS = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'Intro' },
-  { id: 'experience', label: 'Journey' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
   { id: 'credentials', label: 'Research' },
-  { id: 'playground', label: 'Play' },
   { id: 'contact', label: 'Contact' },
 ];
