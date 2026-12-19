@@ -12,6 +12,7 @@ import { SkillsSection } from './components/ui/SkillsSection';
 import { ProjectsSection } from './components/ui/ProjectsSection';
 import { CredentialsSection } from './components/ui/CredentialsSection';
 import { HighlightsSection } from './components/ui/HighlightsSection';
+import { BreakItSection } from './components/ui/BreakItSection';
 import { ContactSection } from './components/ui/ContactSection';
 import { ProjectModal } from './components/ui/ProjectModal';
 import { Toast } from './components/ui/Toast';
@@ -200,6 +201,7 @@ export default function App() {
         <ProjectsSection onSelectProject={setSelectedProject} />
         <CredentialsSection />
         <HighlightsSection />
+        <BreakItSection />
         <ContactSection onCopy={handleCopy} onScrollTop={scrollToTop} />
       </main>
 

@@ -205,12 +205,12 @@ export function KineticCore({
         tz = 0;
         ts = 1.12;
       } else if (s < 0.2) {
-        // Hero -> About
+        // Hero -> About (frame right portrait with orbiting gyroscope rings)
         const k = s / 0.2;
-        tx = lerp(2.65, -2.75, k);
-        ty = lerp(0.05, 0.1, k);
-        tz = lerp(-0.25, -1.35, k);
-        ts = lerp(0.92, 0.82, k);
+        tx = lerp(2.55, -2.75, k);
+        ty = lerp(0.18, 0.1, k);
+        tz = lerp(-1.35, -1.35, k);
+        ts = lerp(1.04, 0.82, k);
       } else if (s < 0.42) {
         // About -> Journey
         const k = (s - 0.2) / 0.22;
